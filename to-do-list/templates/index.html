@@ -1,27 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>To-Do List</title>
-        <link rel="stylesheet" href="{{url_for('static', filename= 'style.css') }}">
-    </head>
-    <body>
-        <h1>My To-Do List</h1>
-        <p>Welcome! Your app is working.</p>
+<html>
 
-        <form method="post" action="/add">
-            <input type="text" name="task_title">
-            <button type="submit">Add Task</button>
-        </form>
+<head>
+    <title>To-Do App</title>
+</head>
+<body>
+    <h1>My Task List</h1>
+    <form action="/add" method="post">
+        <input type="text" name="task_title" placeholder="Enter a new task" required>
+        <button type="submit">Add Task</button>
+    </form>
+    <hr>
+    <ul>
+        {% for task in tasks %}
+        <li>
 
-        <ul>
-            {% for task in task%}
-            <li>
-                <!-- Task content -->
-                 {{ task[1] }}
-            </li>
-            {% endfor %}
-        </ul>
-    </body>
+            <span>{{ task[1] }}</span>
+            <form action="/delete/{{ task[0] }}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
 </html>
