@@ -4,18 +4,43 @@
 <head>
     <title>To-Do App</title>
 </head>
+
 <body>
     <h1>My Task List</h1>
     <form action="/add" method="post">
         <input type="text" name="task_title" placeholder="Enter a new task" required>
+        <select name="category">
+            <option value="General">General</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Urgent">Urgent</option>
+        </select>
         <button type="submit">Add Task</button>
     </form>
+
     <hr>
+
+    {% if total > 0 %}
+    <p><strong>{{ completed }} of {{ total }}</strong> tasks completed</p>
+    {% else %}
+    <p>No tasks yet. Add one above!</p>
+    {% endif %}
+
     <ul>
         {% for task in tasks %}
         <li>
+            {% if task[2] == 1 %}
+            <span style="text-decoration: line-through;">[{{ task[3] }}] {{ task[1] }}</span>
+            {% else %}
+            <span>[{{ task[3] }}] {{ task[1] }}</span>
+            {% endif %}
 
-            <span>{{ task[1] }}</span>
+            <form action="/complete/{{ task[0] }}" method="post" style="display:inline;">
+                <button type="submit">
+                    {% if task[2] == 1 %}Undo{% else %}Done{% endif %}
+                </button>
+            </form>
+
             <form action="/delete/{{ task[0] }}" method="post" style="display:inline;">
                 <button type="submit">Delete</button>
             </form>
@@ -23,4 +48,5 @@
         {% endfor %}
     </ul>
 </body>
+
 </html>
