@@ -3,50 +3,276 @@
 
 <head>
     <title>To-Do App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 520px;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(45deg, #2b5876, #4e4376);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .add-form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #667eea;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: transform 0.1s ease, background-color 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-add {
+            background-color: #667eea;
+            color: white;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+        }
+
+        .btn-add:hover {
+            background-color: #5a67d8;
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .stats {
+            font-size: 0.95rem;
+            color: #666;
+            margin: 0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pinned-task {
+            background-color: #fffbeb;
+            padding-left: 8px;
+            padding-right: 8px;
+            border-radius: 8px;
+        }
+
+        .task-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+
+        .badge-general {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        .badge-work {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-personal {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-urgent {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: #a0aec0;
+        }
+
+        .btn-pin {
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .btn-pin.active {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .btn-done {
+            background-color: #38a169;
+            color: white;
+        }
+
+        .btn-done:hover {
+            background-color: #2f855a;
+        }
+
+        .btn-delete {
+            background-color: #e53e3e;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #c53030;
+        }
+
+        .btn-delete-all {
+            background-color: #fee2e2;
+            color: #dc2626;
+            font-size: 0.8rem;
+            padding: 6px 10px;
+        }
+
+        .btn-delete-all:hover {
+            background-color: #fca5a5;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>My Task List</h1>
-    <form action="/add" method="post">
-        <input type="text" name="task_title" placeholder="Enter a new task" required>
-        <select name="category">
-            <option value="General">General</option>
-            <option value="Work">Work</option>
-            <option value="Personal">Personal</option>
-            <option value="Urgent">Urgent</option>
-        </select>
-        <button type="submit">Add Task</button>
-    </form>
 
-    <hr>
+    <div class="container">
+        <h1>✨ My Task List</h1>
 
-    {% if total > 0 %}
-    <p><strong>{{ completed }} of {{ total }}</strong> tasks completed</p>
-    {% else %}
-    <p>No tasks yet. Add one above!</p>
-    {% endif %}
+        <form action="/add" method="post" class="add-form">
+            <input type="text" name="task_title" placeholder="Enter a new task" required>
+            <select name="category">
+                <option value="General">General</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Urgent">Urgent</option>
+            </select>
+            <button type="submit" class="btn-add">Add</button>
+        </form>
 
-    <ul>
-        {% for task in tasks %}
-        <li>
-            {% if task[2] == 1 %}
-            <span style="text-decoration: line-through;">[{{ task[3] }}] {{ task[1] }}</span>
+        <hr style="border: none; border-top: 1px solid #eee; margin: 15px 0;">
+
+        <div class="stats-header">
+            {% if total > 0 %}
+            <p class="stats"><strong>{{ completed }} of {{ total }}</strong> tasks completed</p>
+            <form action="/delete_all" method="post"
+                onsubmit="return confirm('Are you sure you want to delete all tasks?');">
+                <button type="submit" class="btn-delete-all">Delete All</button>
+            </form>
             {% else %}
-            <span>[{{ task[3] }}] {{ task[1] }}</span>
+            <p class="stats">No tasks yet. Add one above!</p>
             {% endif %}
+        </div>
 
-            <form action="/complete/{{ task[0] }}" method="post" style="display:inline;">
-                <button type="submit">
-                    {% if task[2] == 1 %}Undo{% else %}Done{% endif %}
-                </button>
-            </form>
+        <ul>
+            {% for task in tasks %}
+            <li class="{% if task[4] == 1 %}pinned-task{% endif %}">
+                <div class="task-info">
+                    <span class="badge badge-{{ task[3]|lower }}">{{ task[3] }}</span>
+                    {% if task[2] == 1 %}
+                    <span class="completed">{{ task[1] }}</span>
+                    {% else %}
+                    <span>{{ task[1] }}</span>
+                    {% endif %}
+                </div>
 
-            <form action="/delete/{{ task[0] }}" method="post" style="display:inline;">
-                <button type="submit">Delete</button>
-            </form>
-        </li>
-        {% endfor %}
-    </ul>
+                <div class="actions">
+                    <form action="/pin/{{ task[0] }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-pin {% if task[4] == 1 %}active{% endif %}">
+                            {% if task[4] == 1 %}📌 Pinned{% else %}📌 Pin{% endif %}
+                        </button>
+                    </form>
+
+                    <form action="/complete/{{ task[0] }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-done">
+                            {% if task[2] == 1 %}Undo{% else %}Done{% endif %}
+                        </button>
+                    </form>
+
+                    <form action="/delete/{{ task[0] }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-delete">Delete</button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
 </body>
-
 </html>
