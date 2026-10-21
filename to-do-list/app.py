@@ -10,7 +10,7 @@ def home():
 
     cursor.execute("CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, status INTEGER DEFAULT 0, category TEXT DEFAULT 'General', pinned INTEGER DEFAULT 0)")
     
-    cursor.execute("SELECT * FROM tasks ORDER BY pinned DESC, id DESC")
+    cursor.execute("SELECT * FROM tasks ORDER BY pinned DESC, id ASC")
     task_list = cursor.fetchall()
 
     total_tasks = len(task_list)
