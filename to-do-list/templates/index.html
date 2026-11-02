@@ -21,7 +21,7 @@
             border-radius: 16px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
             width: 100%;
-            max-width: 520px;
+            max-width: 580px;
         }
 
         h1 {
@@ -35,6 +35,37 @@
             -webkit-text-fill-color: transparent;
             margin-bottom: 20px;
             letter-spacing: -0.5px;
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        .alert {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .alert-error {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .alert-info {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
         }
 
         .add-form {
@@ -57,13 +88,15 @@
             border-color: #667eea;
         }
 
-        select {
+        select,
+        input[type="date"] {
             padding: 10px;
             border: 1px solid #ddd;
             border-radius: 8px;
             background-color: #fff;
             font-size: 0.9rem;
             outline: none;
+            color: #475569;
         }
 
         button {
@@ -89,6 +122,32 @@
 
         .btn-add:hover {
             background-color: #5a67d8;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            background-color: #f1f5f9;
+            color: #475569;
+            transition: background-color 0.2s;
+        }
+
+        .filter-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .filter-btn.active {
+            background-color: #667eea;
+            color: white;
         }
 
         .stats-header {
@@ -129,6 +188,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .badge {
@@ -157,6 +217,15 @@
         .badge-urgent {
             background-color: #fee2e2;
             color: #b91c1c;
+        }
+
+        .due-date {
+            font-size: 0.75rem;
+            color: #64748b;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 6px;
         }
 
         .completed {
@@ -215,6 +284,16 @@
     <div class="container">
         <h1>✨ My Task List</h1>
 
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages" id="flash-container">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
         <form action="/add" method="post" class="add-form">
             <input type="text" name="task_title" placeholder="Enter a new task" required>
             <select name="category">
@@ -223,8 +302,16 @@
                 <option value="Personal">Personal</option>
                 <option value="Urgent">Urgent</option>
             </select>
+            <input type="date" name="due_date">
             <button type="submit" class="btn-add">Add</button>
         </form>
+
+        <div class="filter-tabs">
+            <a href="/?filter=all" class="filter-btn {% if current_filter == 'all' %}active{% endif %}">All</a>
+            <a href="/?filter=active" class="filter-btn {% if current_filter == 'active' %}active{% endif %}">Active</a>
+            <a href="/?filter=completed"
+                class="filter-btn {% if current_filter == 'completed' %}active{% endif %}">Completed</a>
+        </div>
 
         <hr style="border: none; border-top: 1px solid #eee; margin: 15px 0;">
 
@@ -236,7 +323,7 @@
                 <button type="submit" class="btn-delete-all">Delete All</button>
             </form>
             {% else %}
-            <p class="stats">No tasks yet. Add one above!</p>
+            <p class="stats">No tasks found for this filter.</p>
             {% endif %}
         </div>
 
@@ -249,6 +336,9 @@
                     <span class="completed">{{ task[1] }}</span>
                     {% else %}
                     <span>{{ task[1] }}</span>
+                    {% endif %}
+                    {% if task[5] %}
+                    <span class="due-date">📅 {{ task[5] }}</span>
                     {% endif %}
                 </div>
 
@@ -274,5 +364,18 @@
         </ul>
     </div>
 
+    <script>
+        setTimeout(function () {
+            const flashContainer = document.getElementById('flash-container');
+            if (flashContainer) {
+                flashContainer.style.opacity = '0';
+                setTimeout(function () {
+                    flashContainer.style.display = 'none';
+                }, 500);
+            }
+        }, 3000);
+    </script>
+
 </body>
+
 </html>
